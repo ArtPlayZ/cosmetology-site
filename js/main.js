@@ -33,14 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const consultForm = document.querySelector('#consultForm');
   if (consultForm) consultForm.addEventListener('submit', e => {
     e.preventDefault();
-    alert('Заявка отправлена. Мы свяжемся с вами в течение 24 часов.');
+    alert('Демонстрационный режим: данные не отправлены и не сохраняются.');
     consultForm.reset();
   });
 
   const bookingForm = document.querySelector('#bookingForm');
   if (bookingForm) bookingForm.addEventListener('submit', e => {
     e.preventDefault();
-    alert('Вы записаны. Подтверждение придёт на почту и по SMS.');
+    alert('Демонстрационный режим: запись не создана, данные никуда не отправлены.');
     bookingForm.reset();
   });
 

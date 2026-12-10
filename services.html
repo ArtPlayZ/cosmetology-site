@@ -63,12 +63,14 @@
 document.addEventListener('DOMContentLoaded', () => {
   const grid = document.querySelector('#serviceGrid');
   if (grid) grid.innerHTML = SERVICES.map(s => (
-    '<a href="service.html?id='+s.id+'" class="card service-card">' +
-      '<div class="thumb"><img src="'+s.img+'" alt="'+s.name+'"></div>' +
-      '<div class="body"><h3>'+s.name+'</h3><p style="color:var(--muted);font-size:.9rem">'+s.desc+'</p>' +
-      '<span class="price">'+s.price+' ₽ · '+s.duration+'</span>' +
-      '<a href="booking.html" class="btn btn-sm" style="margin-top:.6rem">Записаться</a></div>' +
-    '</a>'
+    '<div class="card service-card">' +
+      '<a href="service.html?id='+s.id+'" class="service-card-link">' +
+        '<div class="thumb"><img src="'+s.img+'" alt="'+s.name+'"></div>' +
+        '<div class="body"><h3>'+s.name+'</h3><p style="color:var(--muted);font-size:.9rem">'+s.desc+'</p>' +
+        '<span class="price">'+s.price+' ₽ · '+s.duration+'</span></div>' +
+      '</a>' +
+      '<a href="booking.html" class="btn btn-sm" style="margin-top:.6rem">Записаться</a>' +
+    '</div>'
   )).join('');
   const body = document.querySelector('#priceBody');
   if (body) body.innerHTML = SERVICES.map(s => (

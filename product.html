@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Товар — LUMIÈRE</title>
-<meta name="description" content="Подробное описание товара, состав, протокол применения и отзывы.">
+<meta name="description" content="Демонстрационная карточка товара с условными данными, ценами и отзывами.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -30,6 +30,7 @@
   <div class="container">
     <div class="breadcrumbs"><a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="crumb">Товар</span></div>
     <div class="product-detail" id="productDetail"></div>
+    <p class="lead" style="margin-top:1.5rem">Демонстрационная карточка: название, характеристики, состав, цена, рейтинг и отзывы условные. Не используйте эти данные для выбора или покупки косметики.</p>
 
     <div class="tabs">
       <button class="tab active" data-tab="tab-desc">Описание</button>
@@ -41,23 +42,19 @@
 
     <div id="tab-desc" class="tab-content active">
       <p id="descText"></p>
-      <p style="margin-top:1rem;color:var(--muted)">Подходит для ежедневного домашнего ухода. При чувствительной коже начинайте с 2–3 раз в неделю.</p>
+      <p style="margin-top:1rem;color:var(--muted)">Текст-заполнитель для макета. Реальный состав, назначение и инструкция должны соответствовать упаковке производителя.</p>
     </div>
     <div id="tab-comp" class="tab-content">
-      <p>Активные компоненты и вспомогательные вещества указаны на упаковке. Полный состав доступен по запросу у косметолога.</p>
+      <p>Демонстрационный текст. Укажите здесь подтверждённый состав конкретного товара по данным производителя.</p>
     </div>
     <div id="tab-prot" class="tab-content">
       <ol style="padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem">
-        <li>Очистите кожу.</li>
-        <li>Нанесите средство на сухую кожу.</li>
-        <li>Распределите тонким слоем, избегая области вокруг глаз.</li>
-        <li>При необходимости используйте увлажняющий крем.</li>
+        <li>Замените этот список официальной инструкцией производителя.</li>
+        <li>Не используйте демонстрационный текст как руководство по применению.</li>
       </ol>
     </div>
     <div id="tab-rev" class="tab-content">
-      <div class="review"><div class="stars">★★★★★</div><p style="margin-top:.4rem"><strong>Анна</strong> — Отличное средство, кожа стала заметно ровнее за месяц.</p></div>
-      <div class="review"><div class="stars">★★★★☆</div><p style="margin-top:.4rem"><strong>Мария</strong> — Хорошо работает, но требует увлажнения сверху.</p></div>
-      <div class="review"><div class="stars">★★★★★</div><p style="margin-top:.4rem"><strong>Ольга</strong> — Косметолог рекомендовал, результатом довольна.</p></div>
+      <p>Отзывы в этом макете вымышлены и приведены только для демонстрации интерфейса. Перед публикацией замените их реальными отзывами с разрешением авторов или удалите блок.</p>
     </div>
     <div id="tab-serv" class="tab-content">
       <p style="margin-bottom:1rem">Эту позицию часто сочетают с процедурами кабинета:</p>
@@ -69,12 +66,12 @@
 <footer>
   <div class="container">
     <div class="foot-grid">
-      <div><div class="logo" style="color:#fff;margin-bottom:1rem">LUMI<span>ÈRE</span></div><p style="font-size:.9rem;color:#8a7d73">Профессиональная косметика и кабинет косметолога.</p></div>
+      <div><div class="logo" style="color:#fff;margin-bottom:1rem">LUMI<span>ÈRE</span></div><p style="font-size:.9rem;color:#8a7d73">Демонстрационный проект. Данные товаров и отзывы условные.</p></div>
       <div><h4 style="color:#fff;margin-bottom:.8rem">Каталог</h4><p><a href="catalog.html">Все товары</a></p><p><a href="services.html">Услуги</a></p></div>
       <div><h4 style="color:#fff;margin-bottom:.8rem">Запись</h4><p><a href="booking.html">В кабинет</a></p><p><a href="consultation.html">Онлайн-подбор</a></p></div>
-      <div><h4 style="color:#fff;margin-bottom:.8rem">Контакты</h4><p>+7 (999) 000-00-00</p><p>hello@lumiere.ru</p></div>
+      <div><h4 style="color:#fff;margin-bottom:.8rem">Контакты</h4><p>Реальные контакты не указаны</p><p>Формы не подключены</p></div>
     </div>
-    <div class="foot-bottom"><span>© 2025 LUMIÈRE</span><span>Политика конфиденциальности</span></div>
+    <div class="foot-bottom"><span>© LUMIÈRE · Демонстрационный проект</span><span>Не является действующим магазином или клиникой</span></div>
   </div>
 </footer>
 
@@ -99,8 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '<p style="font-size:1.4rem;font-weight:700;margin-bottom:1.2rem">'+p.price+' ₽</p>' +
     '<p style="color:var(--muted);margin-bottom:1.4rem">'+p.note+'. Активный компонент: '+p.active+'.</p>' +
     '<div style="display:flex;gap:1rem;flex-wrap:wrap">' +
-      '<a href="consultation.html" class="btn">Купить после консультации</a>' +
-      '<a href="booking.html" class="btn btn-outline">Записаться на процедуру</a>' +
+      '<a href="consultation.html" class="btn">Демо-кнопка покупки</a>' +
+      '<a href="booking.html" class="btn btn-outline">Посмотреть форму записи</a>' +
     '</div></div>'
   );
   const desc = document.querySelector('#descText');

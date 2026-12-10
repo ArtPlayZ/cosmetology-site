@@ -47,27 +47,64 @@ document.addEventListener('DOMContentLoaded', () => {
   const adminForm = document.querySelector('#adminForm');
   const adminList = document.querySelector('#adminList');
   if (adminForm && adminList) {
-    const render = () => {
-      const items = JSON.parse(localStorage.getItem('cosmo_products') || '[]');
-      adminList.innerHTML = items.map((p,i) => (
-        '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:1rem">' +
-          '<div><strong>' + p.name + '</strong><br><small>' + p.brand + ' · ' + p.price + ' руб.</small></div>' +
-          '<button class="btn btn-sm" onclick="removeProduct(' + i + ')">Удалить</button>' +
-        '</div>'
-      )).join('') || '<p style="color:var(--muted)">Пока пусто</p>';
+    const readProducts = () => {
+      try {
+        const stored = JSON.parse(localStorage.getItem('cosmo_products') || '[]');
+        return Array.isArray(stored) ? stored.filter(p => p && typeof p === 'object') : [];
+      } catch (_) {
+        return [];
+      }
     };
-    window.removeProduct = i => {
-      const items = JSON.parse(localStorage.getItem('cosmo_products') || '[]');
-      items.splice(i,1);
+    const saveProducts = items => {
       localStorage.setItem('cosmo_products', JSON.stringify(items));
-      render();
+    };
+    const render = () => {
+      const items = readProducts();
+      adminList.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement('p');
+        empty.style.color = 'var(--muted)';
+        empty.textContent = 'Пока пусто';
+        adminList.appendChild(empty);
+        return;
+      }
+      items.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:1rem';
+
+        const details = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = String(product.name || '');
+        const meta = document.createElement('small');
+        meta.textContent = String(product.brand || '') + ' · ' + String(product.price || '') + ' руб.';
+        details.append(name, document.createElement('br'), meta);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn btn-sm';
+        remove.textContent = 'Удалить';
+        remove.addEventListener('click', () => {
+          const current = readProducts();
+          current.splice(index, 1);
+          saveProducts(current);
+          render();
+        });
+
+        card.append(details, remove);
+        adminList.appendChild(card);
+      });
     };
     adminForm.addEventListener('submit', e => {
       e.preventDefault();
       const fd = new FormData(adminForm);
-      const items = JSON.parse(localStorage.getItem('cosmo_products') || '[]');
-      items.push({name:fd.get('name'),brand:fd.get('brand'),price:fd.get('price')});
-      localStorage.setItem('cosmo_products', JSON.stringify(items));
+      const items = readProducts();
+      items.push({
+        name: String(fd.get('name') || ''),
+        brand: String(fd.get('brand') || ''),
+        price: String(fd.get('price') || '')
+      });
+      saveProducts(items);
       adminForm.reset();
       render();
     });

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Статья — LUMIÈRE</title>
-<meta name="description" content="Статья о уходе за кожей от врача-косметолога.">
+<meta name="description" content="Демонстрационная страница статьи для макета сайта косметологии.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -36,7 +36,7 @@
 
     <div class="cta-band" style="margin-top:3rem">
       <h2>Нужна персональная схема?</h2>
-      <p class="lead">Врач-косметолог составит уход под ваш тип кожи.</p>
+      <p class="lead">Этот блок показывает пример призыва к действию в интерфейсе. Реальные консультации не предоставляются.</p>
       <a href="consultation.html" class="btn">Пройти онлайн-подбор</a>
     </div>
   </div>
@@ -45,12 +45,12 @@
 <footer>
   <div class="container">
     <div class="foot-grid">
-      <div><div class="logo" style="color:#fff;margin-bottom:1rem">LUMI<span>ÈRE</span></div><p style="font-size:.9rem;color:#8a7d73">Профессиональная косметика и кабинет косметолога.</p></div>
+      <div><div class="logo" style="color:#fff;margin-bottom:1rem">LUMI<span>ÈRE</span></div><p style="font-size:.9rem;color:#8a7d73">Демонстрационный проект. Материалы не являются медицинскими рекомендациями.</p></div>
       <div><h4 style="color:#fff;margin-bottom:.8rem">Каталог</h4><p><a href="catalog.html">Все товары</a></p><p><a href="services.html">Услуги</a></p></div>
       <div><h4 style="color:#fff;margin-bottom:.8rem">Запись</h4><p><a href="booking.html">В кабинет</a></p><p><a href="consultation.html">Онлайн-подбор</a></p></div>
-      <div><h4 style="color:#fff;margin-bottom:.8rem">Контакты</h4><p>+7 (999) 000-00-00</p><p>hello@lumiere.ru</p></div>
+      <div><h4 style="color:#fff;margin-bottom:.8rem">Контакты</h4><p>Реальные контакты не указаны</p><p>Формы не подключены</p></div>
     </div>
-    <div class="foot-bottom"><span>© 2025 LUMIÈRE</span><span>Политика конфиденциальности</span></div>
+    <div class="foot-bottom"><span>© LUMIÈRE · Демонстрационный проект</span><span>Не является действующей клиникой</span></div>
   </div>
 </footer>
 
@@ -69,9 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '<span style="font-size:.85rem;color:var(--muted)">'+a.date+'</span>' +
     '<h1 style="margin:.6rem 0 1.5rem">'+a.title+'</h1>' +
     '<img src="'+a.img+'" alt="'+a.title+'" style="border-radius:16px;margin-bottom:1.5rem">' +
-    '<p style="margin-bottom:1rem">'+a.excerpt+'. В этой статье разбираем этапы ухода и активные компоненты, которые действительно работают.</p>' +
+    '<p style="margin-bottom:1rem">'+a.excerpt+'. Это демонстрационный текст для проверки шаблона публикации, а не медицинская рекомендация.</p>' +
     '<p style="margin-bottom:1rem">Основные шаги: очищение, тонизирование, сыворотка с активом, увлажнение и защита СПФ. Важно вводить активы постепенно и следить за реакцией кожи.</p>' +
-    '<p>Если вы не уверены в выборе — запишитесь на онлайн-подбор: врач-косметолог составит индивидуальную схему.</p>'
+    '<p>Тексты, даты и изображения в этом разделе приведены для демонстрации интерфейса.</p>'
   );
   const prods = document.querySelector('#articleProducts');
   if (prods) prods.innerHTML = PRODUCTS.slice(0,3).map(p => (

@@ -32,3 +32,13 @@ python -m http.server 8000
 ## Лицензия
 
 Лицензия в репозитории не указана.
+
+## Проверка проекта
+
+Проверка локальных ссылок и подключённых ресурсов в HTML-файлах:
+
+```bash
+python scripts/check_site.py
+```
+
+GitHub Actions запускает эту проверку при push и pull request в `main`.

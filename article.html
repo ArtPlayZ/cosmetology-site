@@ -69,9 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '<span style="font-size:.85rem;color:var(--muted)">'+a.date+'</span>' +
     '<h1 style="margin:.6rem 0 1.5rem">'+a.title+'</h1>' +
     '<img src="'+a.img+'" alt="'+a.title+'" style="border-radius:16px;margin-bottom:1.5rem">' +
-    '<p style="margin-bottom:1rem">'+a.excerpt+'. Это демонстрационный текст для проверки шаблона публикации, а не медицинская рекомендация.</p>' +
-    '<p style="margin-bottom:1rem">Основные шаги: очищение, тонизирование, сыворотка с активом, увлажнение и защита СПФ. Важно вводить активы постепенно и следить за реакцией кожи.</p>' +
-    '<p>Тексты, даты и изображения в этом разделе приведены для демонстрации интерфейса.</p>'
+    '<p style="margin-bottom:1rem">'+a.excerpt+'. Это демонстрационный текст-заполнитель для проверки шаблона публикации.</p>' +
+    '<p style="margin-bottom:1rem">Перед публикацией замените этот блок материалом, подготовленным и проверенным профильным специалистом.</p>' +
+    '<p>Тексты, даты и изображения в этом разделе приведены только для демонстрации интерфейса и не являются медицинскими рекомендациями.</p>'
   );
   const prods = document.querySelector('#articleProducts');
   if (prods) prods.innerHTML = PRODUCTS.slice(0,3).map(p => (

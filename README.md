@@ -42,3 +42,11 @@ python scripts/check_site.py
 ```
 
 GitHub Actions запускает эту проверку при push и pull request в `main`.
+
+## Скриншоты
+
+**Десктопная версия**
+
+![Скриншот десктопной версии](screenshots/home-desktop.png)
+
+**Мобильная версия:** [открыть скриншот](screenshots/home-mobile.png)

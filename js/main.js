@@ -1,10 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
   const burger = document.querySelector('.burger');
   const navLinks = document.querySelector('.nav-links');
-  if (burger) burger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    burger.classList.toggle('active');
-  });
+  if (burger && navLinks) {
+    const setMenu = open => {
+      navLinks.classList.toggle('open', open);
+      burger.classList.toggle('active', open);
+      burger.setAttribute('aria-expanded', String(open));
+    };
+    burger.setAttribute('aria-expanded', 'false');
+    burger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') setMenu(false);
+    });
+  }
 
   const filters = document.querySelectorAll('#filters .filter');
   if (filters.length) {
